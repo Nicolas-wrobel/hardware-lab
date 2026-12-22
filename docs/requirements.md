@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Status | Accepted by the owner on 2026-12-22 |
-| Last updated | 2026-12-22 |
+| Last updated | 2026-12-23 |
 | Scope | Minimum viable product (MVP) |
 | Related | [vision.md](vision.md) |
 
@@ -80,8 +80,8 @@ lists each one and how it will be determined. No arbitrary threshold is set in a
 #### FR-001 — Command-line entry point
 
 - **Priority:** Must
-- **Statement:** HardwareLab shall provide a command-line executable (working name
-  `HardwareLab`) exposing distinct commands to inspect the system, list available
+- **Statement:** HardwareLab shall provide a command-line executable (file name
+  `hardwarelab`, see D-04) exposing distinct commands to inspect the system, list available
   benchmarks, run a benchmark and display a saved result.
 - **Acceptance:** each command is described in the built-in help output; an unknown
   command produces an explanatory message and a non-zero exit status.
@@ -528,7 +528,7 @@ sheet (pending). The requirements below apply to it and to any later benchmark.
 | TBD-03 | Maximum cancellation delay | Granularity of the workload; measured, then documented |
 | TBD-04 | Typical run-to-run dispersion on each owner machine | Observed and documented; informative only, not a pass/fail criterion |
 | TBD-05 | Bounds of the prime sieve workload size | Memory footprint, run duration and the available reference values |
-| TBD-06 | Minimum versions of CMake, GCC, Clang and MSVC | Versions verified on the Linux host and, separately, on the Windows host |
+| TBD-06 | Minimum versions of CMake, GCC, Clang and MSVC | **Resolved 2026-12-23:** CMake 3.28, Ninja 1.11, GCC 13.3, Clang 18.1, MSVC 19.51 — see [development.md](development.md) |
 
 ## 7. Deferred decisions
 
@@ -537,7 +537,7 @@ sheet (pending). The requirements below apply to it and to any later benchmark.
 | D-01 | Result file format | Simple, documented, versioned plain text for the MVP. A more structured format (for example JSON) or local storage may be considered later; any new dependency requires a decision record. |
 | D-02 | Priority of FR-104, FR-105 and FR-107 | Kept at Should, Should and Could; to be revisited when hardware topology and CPU features are studied. |
 | D-03 | Dispersion measure(s) | Defined in each benchmark sheet. |
-| D-04 | Executable name | Working name `HardwareLab`; the exact file name is to be confirmed when the build is set up. |
+| D-04 | Executable name | **Resolved 2026-12-23:** the product is named HardwareLab; the executable file is named `hardwarelab`. |
 
 ## 8. Traceability
 

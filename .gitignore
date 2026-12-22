@@ -1,0 +1,16 @@
+# Build outputs (one directory per CMake preset)
+/build/
+/out/
+
+# Machine-specific CMake presets
+CMakeUserPresets.json
+
+# Editor- and tool-local files
+/.vscode/
+/.vs/
+/.cache/
+/compile_commands.json
+*.user
+
+# Raw local measurements and result files (kept out of Git by default)
+/local/

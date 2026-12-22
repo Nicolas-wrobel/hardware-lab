@@ -1,0 +1,6 @@
+# Normalise line endings: text files are stored with LF and checked out with LF on every
+# platform, regardless of each machine's core.autocrlf setting. MSVC reads LF sources.
+* text=auto eol=lf
+
+# Test fixtures must stay byte-exact (including dedicated CRLF cases): no conversion.
+tests/fixtures/** -text

@@ -296,7 +296,7 @@ None of the following has been verified. Each must be checked natively on Window
 - CPUID intrinsics: `__cpuidex` and `_xgetbv` availability and behaviour with the installed
   MSVC version.
 - MSVC runtime library consistency between GoogleTest and project targets.
-- Toolchain minimum versions (TBD-06).
+- Toolchain minimum versions: resolved (TBD-06), see [development.md](development.md).
 
 ## 15. Traceability — Confirmed
 
