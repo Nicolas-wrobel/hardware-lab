@@ -1,0 +1,76 @@
+{
+  "version": 8,
+  "cmakeMinimumRequired": { "major": 3, "minor": 28, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": { "CMAKE_EXPORT_COMPILE_COMMANDS": "ON" }
+    },
+    {
+      "name": "linux",
+      "hidden": true,
+      "inherits": "base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" }
+    },
+    {
+      "name": "windows",
+      "hidden": true,
+      "inherits": "base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" },
+      "architecture": { "value": "x64", "strategy": "external" },
+      "toolset": { "value": "host=x64", "strategy": "external" },
+      "cacheVariables": { "CMAKE_CXX_COMPILER": "cl" }
+    },
+    { "name": "gcc", "hidden": true, "cacheVariables": { "CMAKE_CXX_COMPILER": "g++" } },
+    { "name": "clang", "hidden": true, "cacheVariables": { "CMAKE_CXX_COMPILER": "clang++" } },
+    { "name": "debug", "hidden": true, "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" } },
+    { "name": "release", "hidden": true, "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" } },
+    {
+      "name": "asan",
+      "hidden": true,
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "HWLAB_SANITIZERS": "address;undefined" }
+    },
+    {
+      "name": "strict",
+      "hidden": true,
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release", "CMAKE_COMPILE_WARNING_AS_ERROR": "ON" }
+    },
+    { "name": "linux-gcc-debug", "displayName": "Linux GCC Debug", "inherits": ["linux", "gcc", "debug"] },
+    { "name": "linux-gcc-release", "displayName": "Linux GCC Release", "inherits": ["linux", "gcc", "release"] },
+    { "name": "linux-gcc-asan", "displayName": "Linux GCC ASan+UBSan", "inherits": ["linux", "gcc", "asan"] },
+    { "name": "linux-gcc-strict", "displayName": "Linux GCC Strict", "inherits": ["linux", "gcc", "strict"] },
+    { "name": "linux-clang-debug", "displayName": "Linux Clang Debug", "inherits": ["linux", "clang", "debug"] },
+    { "name": "linux-clang-release", "displayName": "Linux Clang Release", "inherits": ["linux", "clang", "release"] },
+    { "name": "linux-clang-asan", "displayName": "Linux Clang ASan+UBSan", "inherits": ["linux", "clang", "asan"] },
+    { "name": "linux-clang-strict", "displayName": "Linux Clang Strict", "inherits": ["linux", "clang", "strict"] },
+    { "name": "windows-msvc-debug", "displayName": "Windows MSVC x64 Debug", "inherits": ["windows", "debug"] },
+    { "name": "windows-msvc-release", "displayName": "Windows MSVC x64 Release", "inherits": ["windows", "release"] },
+    { "name": "windows-msvc-strict", "displayName": "Windows MSVC x64 Strict", "inherits": ["windows", "strict"] }
+  ],
+  "buildPresets": [
+    {
+      "name": "linux-build",
+      "hidden": true,
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" }
+    },
+    {
+      "name": "windows-build",
+      "hidden": true,
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+    { "name": "linux-gcc-debug", "inherits": "linux-build", "configurePreset": "linux-gcc-debug" },
+    { "name": "linux-gcc-release", "inherits": "linux-build", "configurePreset": "linux-gcc-release" },
+    { "name": "linux-gcc-asan", "inherits": "linux-build", "configurePreset": "linux-gcc-asan" },
+    { "name": "linux-gcc-strict", "inherits": "linux-build", "configurePreset": "linux-gcc-strict" },
+    { "name": "linux-clang-debug", "inherits": "linux-build", "configurePreset": "linux-clang-debug" },
+    { "name": "linux-clang-release", "inherits": "linux-build", "configurePreset": "linux-clang-release" },
+    { "name": "linux-clang-asan", "inherits": "linux-build", "configurePreset": "linux-clang-asan" },
+    { "name": "linux-clang-strict", "inherits": "linux-build", "configurePreset": "linux-clang-strict" },
+    { "name": "windows-msvc-debug", "inherits": "windows-build", "configurePreset": "windows-msvc-debug" },
+    { "name": "windows-msvc-release", "inherits": "windows-build", "configurePreset": "windows-msvc-release" },
+    { "name": "windows-msvc-strict", "inherits": "windows-build", "configurePreset": "windows-msvc-strict" }
+  ]
+}

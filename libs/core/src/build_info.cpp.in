@@ -1,0 +1,21 @@
+// Generated from libs/core/src/build_info.cpp.in by cmake/HwlabWriteBuildInfo.cmake.
+// Do not edit: changes are overwritten on every build.
+
+#include "hwlab/core/build_info.hpp"
+
+namespace hwlab::core {
+
+BuildInfo build_info() noexcept
+{
+    return BuildInfo{
+        .version = R"hwlab(@HWLAB_VERSION@)hwlab",
+        .source_revision = R"hwlab(@HWLAB_SOURCE_REVISION@)hwlab",
+        .build_type = R"hwlab(@HWLAB_BUILD_TYPE@)hwlab",
+        .compiler_id = R"hwlab(@HWLAB_COMPILER_ID@)hwlab",
+        .compiler_version = R"hwlab(@HWLAB_COMPILER_VERSION@)hwlab",
+        .cxx_flags = R"hwlab(@HWLAB_CXX_FLAGS@)hwlab",
+        .sanitizers = R"hwlab(@HWLAB_SANITIZERS@)hwlab",
+    };
+}
+
+} // namespace hwlab::core
